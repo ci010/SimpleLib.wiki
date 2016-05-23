@@ -6,7 +6,7 @@ Capability是MinecraftForge于1.8.9开始提供的一个API，其主要目的是
 
 此API位于 `net.minecraftforge.common.capabilities`
 
-注:原理的说明颇为冗长，若你想直接看如何使用请，参看下一章节
+_注:原理的说明颇为冗长，若你想直接看如何使用，请跳到下一章节。_
 
 # 原理
 
