@@ -6,6 +6,8 @@ Capability是MinecraftForge于1.8.9开始提供的一个API，其主要目的是
 
 此API位于 `net.minecraftforge.common.capabilities`
 
+注:原理的说明颇为冗长，若你想直接看如何使用请，参看下一章节
+
 # 原理
 
 MinecraftForge 让 Minecraft 中大部分的数据体——在游戏中以Object形式存在的物体，实现了接口[ICapabilityProvider](https://github.com/MinecraftForge/MinecraftForge/blob/master/src/main/java/net/minecraftforge/common/capabilities/ICapabilityProvider.java)。
