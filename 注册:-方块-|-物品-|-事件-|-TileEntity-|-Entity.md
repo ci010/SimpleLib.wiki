@@ -50,7 +50,7 @@
 ### @ModTileEntity.Render
 此注解是`@ModTileEntity`的附属注解，能够注册TileEntity的渲染类。
 
-此注解的目标对象是已经`@ModTileEntity`的类。
+此注解的目标对象是一个已经`@ModTileEntity`的类。
 
 此注解有一个参数`value()`，其值是继承`TileEntitySpecialRenderer`的类，这个类同样需要有`public`无参的构造函数。
 
@@ -68,4 +68,33 @@
 ## @ModEntity
 此注解用于注册`Entity`。等同于`EntityRegistry.registerModEntity(Class,String,int,Object,int,int,boolean)`。
 
-此注解的目标对象时继承了`Entity`的类
+此注解的目标对象时继承了`Entity`的类，目标类不需要有无参构造函数，由于Minecraft的机制，需要有一个`public`并且参数为`World`的构造函数。
+
+此注解的参数有：
+* `name`：代表`Entity`的注册名称，默认情况下根据类名推断。
+* `id`：代表`Entity`在这个Mod类中的id，默认情况下自动叠加。
+* `trackingRange`：代表`Entity`的追踪范围，默认值为32，详情见Forge对其的说明。
+* `updateFrequency`：代表`Entity`追踪的更新频率，默认值为3，详情见Forge对其的说明。
+* `sendsVelocityUpdates`：代表是否追踪`Entity`的速度信息，默认值为true，详情见Forge对其的说明。
+
+例如：
+
+    @ModEntity
+    public class TestEntity extends Entity{...}
+
+### @ModEntity.RenderFactory
+此注解是`@ModEntity`的附属注解，能够注册`Entity`的渲染工厂。
+
+此注解的目标对象是一个已经`@ModEntity`的类。
+
+此注解只有一个必要参数`value()`，需要一个`Class<? extends IRenderFactory<?>>`作为其值。
+
+例如：
+
+    @ModEntity
+    @ModEntity.RenderFactory(TestEntityRenderFactory.class)
+    public class TestEntity extends Entity{...}
+
+    public class TestEntityRenderFactory implements IRenderFactory<TestEntity>{...}
+
+
