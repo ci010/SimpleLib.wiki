@@ -26,4 +26,6 @@
 ### @ModTileEntity.Render
 此注解是`@ModTileEntity`的附属注解，能够注册TileEntity的渲染类。
 
-其目标对象为继承了`TileEntitySpecialRenderer`的类，此类同样需要有`public`无参的构造函数
+此注解的目标对象是已经`@ModTileEntity`的类。
+
+此注解有一个参数`value()`，其值是继承`TileEntitySpecialRenderer`的类，这个类同样需要有`public`无参的构造函数。
