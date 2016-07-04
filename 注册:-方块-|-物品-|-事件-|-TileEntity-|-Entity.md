@@ -7,6 +7,14 @@
 此参数是可选的，若保持其默认值，我们将根据类名推断其注册名，类名的大驼峰命名方式将会转换为下划线命名方式，
 同时Block/Item等关键字将被自动过滤。例如`BlockTestContainer` -> `test_container`。
 
+例如：
+
+    @ModComponent
+    public class TestBlock extends Block{...}
+    
+    @ModComponent
+    public class TestItem extends Item{...}
+
 ## @ModHandler
 此注解能够注册基于Forge的事件处理器，等同于`EventBus.register(Object)`。
 
@@ -16,12 +24,28 @@
 
 `Type`是一个枚举，其值可为`FML`,`Forge`,`Terrain`和`OreGen`。其中`Terrain`代表`MinecraftForge.TERRAIN_GEN_BUS`，`OreGen`代表`MinecraftForge.ORE_GEN_BUS`。
 
+例如：
+
+    @ModHandler
+    public class Handler{
+        @SubscribeEvent
+        public void onAttackPlayerCap(AttachCapabilitiesEvent.Entity event){...}
+    }
+
 ## @ModTileEntity
 此注解能够注册TileEntity。等同于`GameRegistry.registerTileEntity(Class,String)`。
 
-此注解的对象为继承了`TileEntity`的类，需要其拥有`public`无参的构造函数。
+此注解的对象是继承了`TileEntity`的类，需要其拥有`public`无参的构造函数。
 
 此注解有一个参数`name()`，用于注册时的名字。若保持默认值，名字将会从类名种推断。
+
+例如：
+
+    @ModTileEntity
+    public class TestTileEntity extends TileEntity 
+    {
+        public TestTileEntity(){...}
+    }
 
 ### @ModTileEntity.Render
 此注解是`@ModTileEntity`的附属注解，能够注册TileEntity的渲染类。
@@ -29,3 +53,19 @@
 此注解的目标对象是已经`@ModTileEntity`的类。
 
 此注解有一个参数`value()`，其值是继承`TileEntitySpecialRenderer`的类，这个类同样需要有`public`无参的构造函数。
+
+例如：
+
+    @ModTileEntity
+    @ModTileEntity.Render(TestTileEntity.Render.class)
+    public class TestTileEntity extends TileEntity 
+    {
+        public TestTileEntity(){...}
+    
+        public static class Render extends TileEntitySpecialRenderer<TestTileEntity>{...}
+    }
+
+## @ModEntity
+此注解用于注册`Entity`。等同于`EntityRegistry.registerModEntity(Class,String,int,Object,int,int,boolean)`。
+
+此注解的目标对象时继承了`Entity`的类
