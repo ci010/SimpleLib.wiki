@@ -1,4 +1,3 @@
-## Capabilities类
 此类提供若干工厂方法或`Builder`来根据`Capability`创建`ICapabilityProvider`实例。
 
 对于使用Capability默认实例的情况：
