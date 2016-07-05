@@ -8,3 +8,23 @@
 
 例子：
 
+	@ModTileEntity
+	public TestTileEntity extends TileEntity
+	{
+		@CapabilityBuild
+		public void anyName(LegacyInventoryBuilder builder)
+		{
+			builder.newSlot(10);
+		}
+	}
+
+在这种情况下，这个TileEntity将会自动拥有大小为10的IItemHandler，并且这个IItemHandler是无视面的。
+
+以下是LegacyInventoryBuilder的源码：
+
+	@CapabilityBuilder(IItemHandler.class)
+	public interface LegacyInventoryBuilder
+	{
+		void newSlot(int size, EnumFacing... face);
+	}
+
