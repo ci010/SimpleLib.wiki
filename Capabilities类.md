@@ -43,6 +43,8 @@
 			Capabilities.newBuilder(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY).append(instance,EnumFacing.UP,EnumFacing.DOWN).build());
 	}
 
-注意，在`append(instance)`————已经调用过一次无视`EnumFacing`的`append`方法时————再调用append(T,EnumFacing)会抛出IllegalArgumentException，因为此时所有的面都被占用了。
+注意，在`append(instance)`————已经调用过一次无视`EnumFacing`的`append`方法时————再调用`append(T,EnumFacing)`会抛出`IllegalArgumentException`，因为此时所有的面都被占用了。
+
+同时，对于已经被分配过instance的面，重复分配也会抛出`IllegalArgumentException`。
 
 `build()`方法仅仅会返回`ICapabilitProvider`，若想让你的Capability被储存，则需要调用`buildSerializable()`。
