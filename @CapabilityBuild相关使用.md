@@ -1,4 +1,3 @@
-### 前言
 尽管有了Capabilities类，对于自己写给自己写的TileEntity或Entity设置Capability的时候还是感到不便。
 因此我做出了这个东西。
 
