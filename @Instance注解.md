@@ -5,3 +5,23 @@
 成员变量可以有`private`修饰符，但方法必须是`public`的。
 
 建议将成员变量命名为`instance`或`INSTANCE`，将方法命名为`instance`或`getInstance`，这样Mod能够更快地获取实例。
+
+例如在Test类中可以有：
+
+	@Instance
+	private static Test instance = new Test();
+
+或
+
+	@Instance
+	public static final Test INSTANCE = new Test();
+
+或
+	
+	@Instance
+	public static Test getInstance(){...}
+
+或
+
+	@Instance
+	public static Test instance(){...}
